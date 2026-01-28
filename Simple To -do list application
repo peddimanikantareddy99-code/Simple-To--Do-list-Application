@@ -1,0 +1,80 @@
+# Simple CLI To-Do List Application
+
+# Define an empty list to store tasks
+tasks = []
+
+# Function to display the to-do list
+def display_tasks():
+    if not tasks:
+        print("Your to-do list is empty.")
+        return
+
+    print("\nTo-Do List:")
+    for i, task in enumerate(tasks, start=1):
+        status = "Done" if task["completed"] else "Not Done"
+        print(f"{i}. {task['task']} ({status})")
+    print()
+
+# Function to add a task to the to-do list
+def add_task(task_name: str):
+    task = {"task": task_name, "completed": False}
+    tasks.append(task)
+    print(f"Task added: {task_name}")
+
+# Function to mark a task as completed
+def mark_completed(task_number: int):
+    if 1 <= task_number <= len(tasks):
+        tasks[task_number - 1]["completed"] = True
+        print(f"Task marked as completed: {tasks[task_number - 1]['task']}")
+    else:
+        print("Invalid task number.")
+
+# Function to remove a task from the to-do list
+def remove_task(task_number: int):
+    if 1 <= task_number <= len(tasks):
+        removed_task = tasks.pop(task_number - 1)
+        print(f"Task removed: {removed_task['task']}")
+    else:
+        print("Invalid task number.")
+
+def main():
+    while True:
+        print("\nTo-Do List Application")
+        print("1. Display To-Do List")
+        print("2. Add a Task")
+        print("3. Mark a Task as Completed")
+        print("4. Remove a Task")
+        print("5. Quit")
+
+        choice = input("Enter your choice: ").strip()
+
+        if choice == '1':
+            display_tasks()
+        elif choice == '2':
+            task_name = input("Enter the task: ").strip()
+            if task_name:
+                add_task(task_name)
+            else:
+                print("Task cannot be empty.")
+        elif choice == '3':
+            display_tasks()
+            try:
+                task_number = int(input("Enter the task number to mark as completed: "))
+                mark_completed(task_number)
+            except ValueError:
+                print("Please enter a valid number.")
+        elif choice == '4':
+            display_tasks()
+            try:
+                task_number = int(input("Enter the task number to remove: "))
+                remove_task(task_number)
+            except ValueError:
+                print("Please enter a valid number.")
+        elif choice == '5':
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please enter a valid option.")
+
+if __name__ == "__main__":
+    main()
